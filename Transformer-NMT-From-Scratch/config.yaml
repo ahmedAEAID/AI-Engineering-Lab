@@ -1,0 +1,24 @@
+training:
+  batch_size: 8
+  num_epochs: 20
+  lr: 0.0001
+  preload: "latest"
+  experiment_name: "runs/tmodel"
+
+model:
+  d_model: 512
+  seq_len: 350
+  d_ff: 2048
+  h: 8
+  N: 6
+  dropout: 0.1
+
+data:
+  datasource: "opus100"
+  lang_src: "ar"
+  lang_tgt: "en"
+  tokenizer_file: "tokenizer_{0}.json"
+
+storage:
+  model_folder: "weights"
+  model_basename: "tmodel_"

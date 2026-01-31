@@ -1,0 +1,31 @@
+# --- Python Environment ---
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Weights & Large Files ---
+# Ignore the weights folder as it contains large .pt files
+*weights/
+*.pt
+*.pth
+
+# --- Training Logs ---
+# Ignore TensorBoard logs
+runs/
+
+# --- Tokenizers ---
+# Tokenizer files are generated locally
+*.json
+
+# --- Data ---
+# Ignore raw data or downloaded datasets
+data/
+
+# --- Configuration & Secrets ---
+.env
+
+# --- IDE Specific ---
+.vscode/
+.idea/
+.DS_Store

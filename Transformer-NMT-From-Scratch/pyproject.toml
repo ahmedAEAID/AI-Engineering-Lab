@@ -1,0 +1,17 @@
+[project]
+name = "transformer-nmt-from-scratch"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "altair>=6.0.0",
+    "datasets>=4.5.0",
+    "pandas>=3.0.0",
+    "pyyaml>=6.0.3",
+    "tensorboard>=2.20.0",
+    "tokenizers>=0.22.2",
+    "torch>=2.10.0",
+    "torchmetrics>=1.8.2",
+    "tqdm>=4.67.2",
+]
