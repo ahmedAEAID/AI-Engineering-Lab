@@ -37,8 +37,13 @@ class BilingualDataset(Dataset):
         enc_num_padding_tokens = self.seq_len - len(enc_input_tokens) - 2
         dec_num_padding_tokens = self.seq_len - len(dec_input_tokens) - 1
 
-        if enc_num_padding_tokens < 0 or dec_num_padding_tokens < 0:
-            raise ValueError("Sentence is too long")
+        if len(enc_input_tokens) > self.seq_len - 2:
+            print(f"Warning: Source sentence too long ({len(enc_input_tokens)} tokens). Truncating to {self.seq_len - 2}.")
+            enc_input_tokens = enc_input_tokens[:self.seq_len - 2]
+            
+        if len(dec_input_tokens) > self.seq_len - 1:
+            print(f"Warning: Target sentence too long ({len(dec_input_tokens)} tokens). Truncating to {self.seq_len - 1}.")
+            dec_input_tokens = dec_input_tokens[:self.seq_len - 1]
 
         encoder_input = torch.cat(
             [
