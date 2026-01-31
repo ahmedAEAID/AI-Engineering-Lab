@@ -15,6 +15,7 @@ model:
 
 data:
   datasource: "opus100"
+  subset_num_samples: 100000 # Set to 1000000/None to use all samples
   lang_src: "ar"
   lang_tgt: "en"
   tokenizer_file: "tokenizer_{0}.json"

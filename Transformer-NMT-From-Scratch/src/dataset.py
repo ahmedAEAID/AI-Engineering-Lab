@@ -1,11 +1,7 @@
 import torch
 from torch.utils.data import Dataset, DataLoader, random_split
 from datasets import load_dataset
-from tokenizers import Tokenizer
-from tokenizers.models import WordLevel
-from tokenizers.trainers import WordLevelTrainer
-from tokenizers.pre_tokenizers import Whitespace
-from pathlib import Path
+from src.tokenizer import get_or_build_tokenizer
 
 def causal_mask(size):
     mask = torch.triu(torch.ones((1, size, size)), diagonal=1).type(torch.int)
@@ -44,19 +40,13 @@ class BilingualDataset(Dataset):
             "tgt_text": pair[self.tgt_lang]
         }
 
-def get_or_build_tokenizer(config, ds, lang):
-    path = Path(config['tokenizer_file'].format(lang))
-    if not path.exists():
-        tokenizer = Tokenizer(WordLevel(unk_token="[UNK]"))
-        tokenizer.pre_tokenizer = Whitespace()
-        trainer = WordLevelTrainer(special_tokens=["[UNK]", "[PAD]", "[SOS]", "[EOS]"], min_frequency=2)
-        tokenizer.train_from_iterator((item['translation'][lang] for item in ds), trainer=trainer)
-        tokenizer.save(str(path))
-    else: tokenizer = Tokenizer.from_file(str(path))
-    return tokenizer
+
 
 def get_ds(config):
-    ds_raw = load_dataset(config['datasource'], f"{config['lang_src']}-{config['lang_tgt']}", split="train").select(range(5000))
+    ds_raw = load_dataset(config['datasource'], f"{config['lang_src']}-{config['lang_tgt']}", split="train")
+    if config['subset_num_samples']:
+        ds_raw = ds_raw.select(range(config['subset_num_samples']))
+        
     tokenizer_src = get_or_build_tokenizer(config, ds_raw, config['lang_src'])
     tokenizer_tgt = get_or_build_tokenizer(config, ds_raw, config['lang_tgt'])
     

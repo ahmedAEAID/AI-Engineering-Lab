@@ -17,6 +17,7 @@ def get_config(config_path="config.yaml"):
         "N": cfg['model']['N'],
         "dropout": cfg['model']['dropout'],
         "datasource": cfg['data']['datasource'],
+        "subset_num_samples": cfg['data']['subset_num_samples'],
         "lang_src": cfg['data']['lang_src'],
         "lang_tgt": cfg['data']['lang_tgt'],
         "model_folder": cfg['storage']['model_folder'],
