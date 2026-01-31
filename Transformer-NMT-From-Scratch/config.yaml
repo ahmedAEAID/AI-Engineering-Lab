@@ -7,7 +7,7 @@ training:
 
 model:
   d_model: 512
-  seq_len: 350
+  seq_len: 500
   d_ff: 2048
   h: 8
   N: 6
