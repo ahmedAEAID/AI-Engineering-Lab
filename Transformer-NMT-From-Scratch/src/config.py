@@ -1,11 +1,31 @@
 import yaml
 from pathlib import Path
 
+def get_env_base_path():
+    try:
+        from google.colab import drive
+        # If in Colab, mount Drive if not already mounted
+        if not Path('/content/drive').exists():
+            drive.mount('/content/drive')
+        return Path('/content/drive/MyDrive/Transformer-NMT-From-Scratch')
+    except ImportError:
+        # If Local, use current directory
+        return Path('.')
+
 def get_config(config_path="config.yaml"):
     with open(config_path, "r") as f:
         cfg = yaml.safe_load(f)
+
+    # Use the helper function to get the base path
+    base_path = get_env_base_path()
     
-    # Flattening for compatibility with the original logic
+    # Construct the full model storage path
+    folder_name = f"{cfg['data']['datasource']}_{cfg['storage']['model_folder']}"
+    model_storage_path = base_path / folder_name
+    
+    # Create the directory if it doesn't exist
+    model_storage_path.mkdir(parents=True, exist_ok=True)
+
     return {
         "batch_size": cfg['training']['batch_size'],
         "num_epochs": cfg['training']['num_epochs'],
@@ -24,16 +44,16 @@ def get_config(config_path="config.yaml"):
         "model_basename": cfg['storage']['model_basename'],
         "preload": cfg['training']['preload'],
         "tokenizer_file": cfg['data']['tokenizer_file'],
-        "experiment_name": cfg['training']['experiment_name']
+        "experiment_name": cfg['training']['experiment_name'],
+        "model_folder_path": str(model_storage_path)
     }
 
 def get_weights_file_path(config, epoch: str):
-    model_folder = f"{config['datasource']}_{config['model_folder']}"
     model_filename = f"{config['model_basename']}{epoch}.pt"
-    return str(Path('.') / model_folder / model_filename)
+    return str(Path(config['model_folder_path']) / model_filename)
 
 def latest_weights_file_path(config):
-    model_folder = f"{config['datasource']}_{config['model_folder']}"
+    model_folder = config['model_folder_path']
     model_filename = f"{config['model_basename']}*"
     weights_files = list(Path(model_folder).glob(model_filename))
     if len(weights_files) == 0:
