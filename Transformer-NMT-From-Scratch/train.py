@@ -46,7 +46,7 @@ def run_validation(model, validation_ds, tokenizer_src, tokenizer_tgt, max_len, 
     expected = []
     predicted = []
 
-    with torch.no_grad():
+    with torch.inference_mode():
         for batch in validation_ds:
             count += 1
             encoder_input = batch['encoder_input'].to(device)

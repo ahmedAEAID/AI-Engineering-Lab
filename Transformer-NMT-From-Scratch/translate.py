@@ -27,7 +27,7 @@ def translate(input_text: str):
         return
 
     model.eval()
-    with torch.no_grad():
+    with torch.inference_mode():
         source = tokenizer_src.encode(input_text).ids
         source = torch.cat([
             torch.tensor([tokenizer_tgt.token_to_id('[SOS]')], dtype=torch.int64),
