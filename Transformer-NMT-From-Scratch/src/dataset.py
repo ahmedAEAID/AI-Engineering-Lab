@@ -91,7 +91,7 @@ def get_ds(config):
     ds_raw = load_dataset(config['datasource'], f"{config['lang_src']}-{config['lang_tgt']}", split="train")
     if config['subset_num_samples']:
         ds_raw = ds_raw.select(range(config['subset_num_samples']))
-        
+    print(f"📚 Loaded {len(ds_raw)} sentence pairs from {config['datasource']} dataset.")
     tokenizer_src = get_or_build_tokenizer(config, ds_raw, config['lang_src'])
     tokenizer_tgt = get_or_build_tokenizer(config, ds_raw, config['lang_tgt'])
     

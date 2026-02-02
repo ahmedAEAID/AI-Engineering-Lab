@@ -2,7 +2,7 @@
 
 ### A High-Performance Translation Engine Built from Scratch
 
-This project is a professional implementation of the **Transformer** architecture (Attention Is All You Need) specifically optimized for **Arabic to English Neural Machine Translation (NMT)**. It features a complete pipeline from raw data handling to real-time inference and attention visualization.
+This project is a professional implementation of the **Transformer** architecture (*Attention Is All You Need*) specifically optimized for **Arabic to English Neural Machine Translation (NMT)**. It features a complete pipeline from raw data handling to real-time inference and attention visualization.
 
 ## 🚀 Key Features
 
@@ -24,6 +24,7 @@ Transformer-NMT-From-Scratch/
 ├── notebooks/              # Attention Visualizations & Interpretation
 ├── opus100_weights/        # Model checkpoints (.pt files)
 ├── runs/                   # TensorBoard Training Logs
+├── assets/                 # Visualizations (Attention Maps)
 ├── config.yaml             # Hyperparameters (d_model, h, N, seq_len)
 ├── train.py                # Main training loop with metric tracking
 └── translate.py            # Interactive Inference (Translator) script
@@ -36,15 +37,17 @@ This project uses `uv` for lightning-fast dependency management.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/ahmedAEAID/AI-Engineering-Lab.git
+git clone [https://github.com/ahmedAEAID/AI-Engineering-Lab.git](https://github.com/ahmedAEAID/AI-Engineering-Lab.git)
 cd AI-Engineering-Lab/Transformer-NMT-From-Scratch
 
 # 2. Sync dependencies and create virtual environment
 uv sync
 
 # 3. Activate environment
-.venv\Scripts\activate  # Windows
-source .venv/bin/activate  # Linux/Mac
+# On Windows:
+.venv\Scripts\activate
+# On Linux/Mac:
+source .venv/bin/activate
 
 ```
 
@@ -79,16 +82,38 @@ uv run translate.py
 > **Input:** "الذكاء الاصطناعي يغير العالم."
 > **Output:** "Artificial intelligence is changing the world."
 
-## 📊 Technical Specifications
+## 📊 Model Visualization & Interpretability
 
-| Parameter | Value |
-| --- | --- |
-| **Model Dimension ()** | 512 |
-| **Heads ()** | 8 |
-| **Layers ()** | 6 |
-| **Feed-Forward ()** | 2048 |
-| **Sequence Length** | 350+ (Configurable) |
-| **Dataset** | OPUS-100 (Ar-En) |
+A key feature of this project is the ability to visualize how the model "attends" to different words. This offers insight into the translation process and debugging capabilities.
+
+### 1. Encoder Self-Attention
+
+*Visualizes how the model understands the relationships between Arabic words in the source sentence (Context Awareness).*
+
+<p align="center">
+<img src="assets/self-attention.svg" alt="Self Attention Map" width="700">
+</p>
+
+### 2. Decoder Cross-Attention
+
+*Visualizes how the Decoder aligns the generated English words with the original Arabic source (The Alignment Matrix).*
+
+<p align="center">
+<img src="assets/cross-attention.svg" alt="Cross Attention Map" width="700">
+</p>
+
+> **Note:** These charts can be reproduced using the notebook provided in `notebooks/visualization.ipynb`.
+
+## ⚙️ Technical Specifications
+
+| Parameter | Symbol | Value |
+| --- | --- | --- |
+| **Model Dimension** |  | 512 |
+| **Attention Heads** |  | 8 |
+| **Encoder/Decoder Layers** |  | 6 |
+| **Feed-Forward Dimension** |  | 2048 |
+| **Sequence Length** |  | 350+ (Configurable) |
+| **Dataset** | - | OPUS-100 (Ar-En) |
 
 ## 📚 References & Credits
 
@@ -98,7 +123,5 @@ uv run translate.py
 
 ---
 
-**Author:** [Ahmed AEAID](https://github.com/ahmedAEAID)
-
+**Author:** [Ahmed Abd Elkader](https://github.com/ahmedAEAID)
 **Lab:** AI Engineering Lab
-

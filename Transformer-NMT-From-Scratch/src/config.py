@@ -1,5 +1,6 @@
 import yaml
 from pathlib import Path
+import os
 
 def get_env_base_path():
     try:
@@ -56,6 +57,13 @@ def latest_weights_file_path(config):
     model_folder = config['model_folder_path']
     model_filename = f"{config['model_basename']}*"
     weights_files = list(Path(model_folder).glob(model_filename))
+    if len(weights_files) == 0:
+        parent_model_folder = Path("..") / model_folder
+        if parent_model_folder.exists():
+            weights_files = list(parent_model_folder.glob(model_filename))
+            if len(weights_files) > 0:
+                print(f"📍 Found weights in parent directory: {parent_model_folder}")
+
     if len(weights_files) == 0:
         return None
     weights_files.sort()
