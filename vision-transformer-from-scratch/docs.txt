@@ -1,0 +1,102 @@
+Vision Transformer (ViT): From Scratch 👁️🤖
+
+A complete, clean, and highly modular PyTorch implementation of the Vision Transformer (ViT) architecture built entirely from scratch.
+
+This repository goes beyond just writing the nn.Module classes; it serves as an interactive deep-dive into the architectural decisions, scaling behaviors, and training dynamics that allow pure self-attention mechanisms to completely replace Convolutional Neural Networks (CNNs) in computer vision tasks.
+
+📌 Overview
+
+For years, computer vision was dominated by CNNs, heavily relying on the injection of strong inductive biases (translation equivariance, locality, and 2D neighborhood structures). This implementation demonstrates how treating an image simply as a sequence of flattened 16x16 patches—exactly like a sequence of words in NLP—can achieve state-of-the-art representation learning when trained at scale.
+
+This notebook includes the implementation of the core ViT architecture, along with detailed commentary on handling arbitrary resolutions, hybrid modeling, and evaluation protocols.
+
+🧠 Architectural Insights & Implementation Details
+
+Building this model from scratch required careful handling of several non-obvious engineering and mathematical details:
+
+1. The Myth of the 2D Image & Inductive Bias
+
+Contrary to CNNs, the ViT is completely "blind" to the 2D geography of an image. Inside the Transformer:
+
+The Self-Attention layers are entirely global.
+
+The MLP layers are local and translationally equivariant (they process each patch token independently using shared weights).
+
+Zero Inductive Bias: The position embeddings are initialized as purely random 1D sequences (torch.randn). The model must learn from scratch that patch 1 is adjacent to patch 2. The only times 2D structure is explicitly acknowledged are during the initial patch extraction and during resolution fine-tuning.
+
+2. High-Resolution Fine-Tuning via 2D Interpolation
+
+A standard practice implemented here is fine-tuning the model at a higher resolution than it was pre-trained on (e.g., scaling from 224x224 to 384x384).
+
+The Challenge: Keeping the patch size constant (e.g., 16x16) results in a longer sequence of tokens (e.g., jumping from 196 to 576 patches). The pre-trained 1D position embeddings become meaningless.
+
+The Solution: We reshape the pre-trained 1D position embeddings back into their original 2D grid structure, perform a bicubic 2D interpolation to scale the grid to the new dimensions, and flatten it back to 1D. This seamlessly preserves spatial relationships for the new token sequence.
+
+3. The Hybrid Architecture (CNN + Attention)
+
+As an alternative to raw image patches, the sequence can be formed from the feature maps of a CNN (like a modified ResNet).
+
+The 1x1 Patch Trick: By extracting features from deep within a CNN (e.g., a 14x14 feature map), we bypass the need for spatial patching. We set the patch size to 1x1 pixel. Flattening the spatial dimensions yields a sequence of 196 deep feature tokens, which are directly projected into the Transformer dimension.
+
+4. Classification Head: [CLS] Token vs. Global Average Pooling (GAP)
+
+This implementation utilizes the standard [CLS] token appended to the sequence to aggregate information, mirroring BERT's design.
+
+Design Note: While one might assume Global Average Pooling (GAP) across all patch tokens would perform poorly, empirical dynamics show they are equally capable. However, relying on GAP requires a drastically lower learning rate (e.g., 3e-4 vs 8e-4 for CLS) to achieve convergence.
+
+📈 Scaling Dynamics: How to Grow a Transformer
+
+When scaling the model to handle more complex representations, not all dimensions are created equal. The implementation is parameterized to allow scaling, driven by the following observed dynamics:
+
+Patch Size (The strongest driver): Decreasing the patch size (e.g., from 32x32 to 16x16) drastically increases the effective sequence length. This yields surprisingly robust improvements in accuracy without introducing any new parameters, at the cost of $O(N^2)$ computational complexity.
+
+Depth (Network Layers): Scaling depth provides massive improvements initially, but diminishing returns heavily saturate after 32 to 64 layers.
+
+Width ($D$ and $D_{mlp}$): Scaling the hidden dimension width or the inner MLP width results in the smallest changes in performance.
+
+Conclusion: Compute capacity is a far better predictor of performance than raw parameter count.
+
+🔬 Training Dynamics & Evaluation Protocols
+
+Optimization Anomalies
+
+Standard computer vision practices heavily favor SGD for CNNs. However, when pre-training this architecture, Adam combined with a highly aggressive Weight Decay (0.1) significantly outperforms SGD, acting as a crucial regularizer to prevent the massive capacity of the Transformer from overfitting the pre-training data. SGD with momentum is typically resumed during fine-tuning.
+
+Rigorous Evaluation (VTAB & Few-Shot)
+
+To truly validate the representation learning capability, it's not enough to test on standard ImageNet. The representations are evaluated on:
+
+Low-data regimes: The VTAB suite limits downstream tasks to merely 1,000 training examples.
+
+Diverse Domains: Testing adaptability across Natural (Pets), Specialized (Medical/Satellite), and Structured (Geometric localization) tasks.
+
+Few-Shot Linear Probing: Instead of full fine-tuning, the Transformer weights are completely frozen. The embeddings for a tiny subset of images are extracted, and a regularized least-squares regression is solved in closed-form. This extremely fast mathematical operation maps the features to target vectors, proving the semantic richness of the raw, frozen representations.
+
+🔍 Visualizing the Inner Workings
+
+The notebook provides hooks to extract and visualize the learned representations:
+
+RGB Embedding Filters: Visualizing the weights of the initial linear projection layer reveals that the ViT independently learns to construct Gabor-like filters (edges, colors, textures) entirely from scratch.
+
+Mean Attention Distance: By calculating the physical pixel distance between patches weighted by their attention scores, we observe a distinct pattern: early layers contain a mix of local (CNN-like) and global attention heads, whereas the deepest layers universally attend to the entire image globally to form the final classification context.
+
+🚀 How to Run
+
+Clone the repository:
+
+git clone [https://github.com/yourusername/vit-from-scratch.git](https://github.com/yourusername/vit-from-scratch.git)
+
+Install dependencies:
+
+pip install torch torchvision einops matplotlib
+
+Open the Jupyter Notebook:
+
+jupyter notebook Vision_Transformer_Scratch.ipynb
+
+🔮 Future Work
+
+While this implementation focuses on standard supervised training regimes, the purely sequence-based nature of ViT inherently opens the door to Self-Supervised Learning. Preliminary experiments replacing the supervised objective with Masked Patch Prediction (mimicking BERT's masked language modeling) show immense generative promise, paving the way for frameworks like Masked Autoencoders (MAE) and DINO.
+
+
+
