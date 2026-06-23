@@ -131,7 +131,7 @@ def train_model(config):
 
     if model_filename:
         print(f"Preloading model {model_filename}")
-        state = torch.load(model_filename)
+        state = torch.load(model_filename, weights_only=True)
         model.load_state_dict(state['model_state_dict'])
         initial_epoch = state['epoch'] + 1
         optimizer.load_state_dict(state['optimizer_state_dict'])

@@ -38,12 +38,12 @@ class TransformerEncoderBlock(nn.Module):
         )
 
     def forward(self, x):
-        residual = x
-        x = self.layer_norm1(x + residual)
-        x, _ = self.multi_head_attention(x, x, x)
-        residual2 = x
-        x = self.layer_norm2(x + residual2)
-        x = self.mlp(x)
+        # Pre-norm self-attention with a residual (skip) connection
+        attn_input = self.layer_norm1(x)
+        attn_output, _ = self.multi_head_attention(attn_input, attn_input, attn_input)
+        x = x + attn_output
+        # Pre-norm MLP block with a residual (skip) connection
+        x = x + self.mlp(self.layer_norm2(x))
         return x
 
 class MLPhead(nn.Module):
