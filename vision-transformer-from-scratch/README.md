@@ -2,7 +2,7 @@
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-Deep_Learning-red?logo=pytorch)
 ![Computer Vision](https://img.shields.io/badge/Computer_Vision-ViT-blue)
-![Paper Implementation](https://img.shields.io/badge/Implementation-Attention_Is_All_You_Need-yellow)
+![Paper Implementation](https://img.shields.io/badge/Implementation-An_Image_is_Worth_16x16_Words-yellow)
 
 ## 📌 Overview
 For years, computer vision was dominated by Convolutional Neural Networks (CNNs), relying heavily on strong inductive biases like translation equivariance and locality. This project serves as an interactive deep-dive into the **Vision Transformer (ViT)** architecture, demonstrating how treating an image simply as a sequence of flattened patches—exactly like words in NLP—can achieve state-of-the-art representation learning.

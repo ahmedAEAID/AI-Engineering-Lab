@@ -112,7 +112,7 @@ A key feature of this project is the ability to visualize how the model "attends
 | **Attention Heads** |  | 8 |
 | **Encoder/Decoder Layers** |  | 6 |
 | **Feed-Forward Dimension** |  | 2048 |
-| **Sequence Length** |  | 350+ (Configurable) |
+| **Sequence Length** |  | 500 (Configurable) |
 | **Dataset** | - | OPUS-100 (Ar-En) |
 
 ## 📚 References & Credits

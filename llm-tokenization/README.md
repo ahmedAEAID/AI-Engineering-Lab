@@ -17,7 +17,6 @@ A professional, modular implementation of Byte Pair Encoding (BPE) for Large Lan
 
 ```text
 llm-tokenization/
-├── data/                   # Raw training data
 ├── notebooks/              # Jupyter notebooks for experiments
 ├── src/                    # Core source code
 │   ├── base.py             # Abstract base class for tokenizers

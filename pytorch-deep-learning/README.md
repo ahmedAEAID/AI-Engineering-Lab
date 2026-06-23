@@ -6,11 +6,11 @@ This directory documents the process of building, training, and evaluating Neura
 
 | # | Module | Description | Path |
 | --- | --- | --- | --- |
-| **01** | **Workflow Fundamentals** | PyTorch Basics: Tensors, Autograd, and the standard training loop. | [`pytorch-ch01/`](https://www.google.com/search?q=pytorch-deep-learning/pytorch-ch01/) |
-| **02** | **Neural Classification** | Binary & Multi-class classification, Non-linearity, and Decision Boundaries. | [`pytorch-ch02/`](https://www.google.com/search?q=pytorch-deep-learning/pytorch-ch02/) |
-| **03** | **Computer Vision** | Building **CNNs (TinyVGG)** and training on FashionMNIST. | [`pytorch-ch03/`](https://www.google.com/search?q=pytorch-deep-learning/pytorch-ch03/) |
-| **04** | **Custom Datasets** | Loading and transforming custom image data for PyTorch models. | [`pytorch-ch04/`](https://www.google.com/search?q=pytorch-deep-learning/pytorch-ch04/) |
-| **05** | **Going Modular** | Turning notebook code into reusable **Python scripts (.py)**. | [`pytorch-ch05/`](https://www.google.com/search?q=pytorch-deep-learning/pytorch-ch05/) |
+| **01** | **Workflow Fundamentals** | PyTorch Basics: Tensors, Autograd, and the standard training loop. | [`pytorch-ch01/`](pytorch-ch01/) |
+| **02** | **Neural Classification** | Binary & Multi-class classification, Non-linearity, and Decision Boundaries. | [`pytorch-ch02/`](pytorch-ch02/) |
+| **03** | **Computer Vision** | Building **CNNs (TinyVGG)** and training on FashionMNIST. | [`pytorch-ch03/`](pytorch-ch03/) |
+| **04** | **Custom Datasets** | Loading and transforming custom image data for PyTorch models. | [`pytorch-ch04/`](pytorch-ch04/) |
+| **05** | **Going Modular** | Turning notebook code into reusable **Python scripts (.py)**. | [`pytorch-ch05/`](pytorch-ch05/) |
 
 ## 🏗️ Project Structure (Modular Version)
 
